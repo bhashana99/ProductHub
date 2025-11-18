@@ -1,0 +1,13 @@
+# Visual Studio temporary files
+.vs/
+bin/
+obj/
+
+# Node.js dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Build output
+dist/
