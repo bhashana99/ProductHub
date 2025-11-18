@@ -1,0 +1,5 @@
+CREATE PROCEDURE usp_GetProducts
+AS
+BEGIN
+    SELECT * FROM Products;
+END
