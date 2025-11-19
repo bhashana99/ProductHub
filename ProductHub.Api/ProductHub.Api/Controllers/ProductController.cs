@@ -27,7 +27,9 @@ namespace ProductHub.Api.Controllers
 
             var createdProduct =  _productRepo.AddProduct(productDto);
 
-            return Ok(createdProduct);
+            return CreatedAtAction(nameof(GetProductById),
+                new { id = createdProduct.Id },
+                createdProduct);
         }
 
         [HttpGet("{id}")]
