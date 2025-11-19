@@ -13,6 +13,6 @@ export class AuthService {
   constructor(private http:HttpClient){}
 
   userRegister(user:User): Observable<any>{
-    return this.http.post(`${this.apiUrl}`,user);
+    return this.http.post(`${this.apiUrl}/register`,user);
   }
 }
