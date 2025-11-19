@@ -24,9 +24,9 @@ namespace ProductHub.Api.Controllers
                 return BadRequest("User Details is Null");
             }
 
-            var userDetails = _authRepo.userRegister(userRequestDTO);
+            UserResponseDto response  = _authRepo.userRegister(userRequestDTO);
 
-            return Ok(userDetails);
+            return StatusCode(201, response);
         }
     }
 }

@@ -17,7 +17,7 @@ namespace ProductHub.Api.Repositories
 
         }
 
-        public UserRequestDTO userRegister(UserRequestDTO
+        public UserResponseDto userRegister(UserRequestDTO
             userRequestDTO)
         {
 
@@ -46,7 +46,12 @@ namespace ProductHub.Api.Repositories
                     userRequestDTO.Id = (int)outputId.Value;
                     userRequestDTO.CreateAt = DateTime.Now;
 
-                    return userRequestDTO;
+                    return new UserResponseDto
+                    {
+                        Id = userRequestDTO.Id,
+                        Username = userRequestDTO.Username,
+                        CreateAt = userRequestDTO.CreateAt
+                    };
 
                 }
             }
