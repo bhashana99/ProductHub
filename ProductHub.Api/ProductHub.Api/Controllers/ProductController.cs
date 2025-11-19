@@ -1,0 +1,33 @@
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+using Microsoft.AspNetCore.Mvc;
+using ProductHub.Api.DTOs;
+using ProductHub.Api.Repositories;
+
+namespace ProductHub.Api.Controllers
+{
+    [Route("api/[controller]")]
+    [ApiController]
+    public class ProductController : ControllerBase
+    {
+        private readonly ProductRepo _productRepo;
+
+        public ProductController(ProductRepo productRepo)
+        {
+            _productRepo = productRepo;
+        }
+
+
+        [HttpPost]
+        public IActionResult CreateProduct([FromBody] ProductDto productDto)
+        {
+            if (productDto == null)
+            {
+                return BadRequest("Product Data is null");
+            }
+
+            var createdProduct =  _productRepo.AddProduct(productDto);
+
+            return Ok(createdProduct);
+        }
+    }
+}

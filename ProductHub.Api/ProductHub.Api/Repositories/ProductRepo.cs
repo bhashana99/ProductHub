@@ -16,11 +16,11 @@ namespace ProductHub.Api.Repositories
             _connectionString = _configuration.GetConnectionString("DefaultConnection");
         }
 
-        public void AddProduct(ProductDto product)
+        public ProductDto AddProduct(ProductDto product)
         {
             using (SqlConnection conn = new SqlConnection(_connectionString))
             {
-                using (SqlCommand cmd = new SqlCommand("usp_CreateProduct", conn))
+                using (SqlCommand cmd = new SqlCommand("[usp_AddProduct]", conn))
                 {
                     cmd.CommandType = CommandType.StoredProcedure;
 
@@ -28,13 +28,25 @@ namespace ProductHub.Api.Repositories
                     cmd.Parameters.AddWithValue("@Price", product.Price);
                     cmd.Parameters.AddWithValue("@Quantity", product.Quantity);
 
+                    SqlParameter outputId = new SqlParameter("@NewId", SqlDbType.Int)
+                    {
+                        Direction = ParameterDirection.Output
+                    };
+
+                    cmd.Parameters.Add(outputId);
+
                     conn.Open();
                     cmd.ExecuteNonQuery();
 
+                    product.Id = (int)outputId.Value;
+                    product.CreatedAt = DateTime.Now;
 
+                    return product;
                 }
             }
 
         }
+
+
     }
 }
