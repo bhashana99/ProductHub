@@ -16,5 +16,7 @@ export class ProductService {
   createProduct(product : Product): Observable<any>{
     return this.http.post(`${this.apiUrl}`, product);
   }
+
   
+
 }
