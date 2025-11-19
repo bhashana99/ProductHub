@@ -1,4 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using ProductHub.Api.DTOs;
+using ProductHub.Api.Repositories;
 
 namespace ProductHub.Api.Controllers
 {
@@ -7,10 +9,24 @@ namespace ProductHub.Api.Controllers
     public class AuthController : ControllerBase
     {
 
-        [HttpPost("register")]
-        public IActionResult UserRegister()
-        {
+        private readonly AuthRepo _authRepo;
 
+        public AuthController(AuthRepo authRepo)
+        {
+            _authRepo = authRepo;
+        }
+
+        [HttpPost("register")]
+        public IActionResult UserRegister(UserRequestDTO userRequestDTO)
+        {
+            if(userRequestDTO == null)
+            {
+                return BadRequest("User Details is Null");
+            }
+
+            var userDetails = _authRepo.userRegister(userRequestDTO);
+
+            return Ok(userDetails);
         }
     }
 }

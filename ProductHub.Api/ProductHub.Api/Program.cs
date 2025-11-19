@@ -21,6 +21,7 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 builder.Services.AddScoped<ProductRepo>();
+builder.Services.AddScoped<AuthRepo>();
 
 var app = builder.Build();
 
