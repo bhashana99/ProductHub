@@ -20,7 +20,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.MapGet("/", () => "ProductHub API is running!");
 
 app.UseHttpsRedirection();
 

@@ -47,6 +47,37 @@ namespace ProductHub.Api.Repositories
 
         }
 
+        public ProductDto GetProductById(int id)
+        {
+            using (SqlConnection conn = new SqlConnection(_connectionString))
+            {
+                using (SqlCommand cmd = new SqlCommand("[usp_GetProductById]", conn))
+                {
+                    cmd.CommandType = CommandType.StoredProcedure;
+                    cmd.Parameters.AddWithValue("@Id", id);
+
+                    conn.Open();
+                    using SqlDataReader reader = cmd.ExecuteReader();
+
+                    if (reader.Read())
+                    {
+                        return new ProductDto
+                        {
+                            Id = (int)reader["Id"],
+                            Name = (string)reader["Name"],
+                            Price = (decimal)reader["Price"],
+                            Quantity = (int)reader["Quantity"],
+                            CreatedAt = (DateTime)reader["CreatedAt"]
+                        };
+                    }
+
+                    return null;
+                }
+                
+            }
+        }
+
 
     }
+
 }
