@@ -1,0 +1,20 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Product } from '../models/product.model';
+import { Observable } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class ProductService {
+  
+  private apiUrl = 'https://localhost:7044/api/Product';
+
+  constructor (private http: HttpClient){}
+
+
+  createProduct(product : Product): Observable<any>{
+    return this.http.post(`${this.apiUrl}`, product);
+  }
+  
+}
