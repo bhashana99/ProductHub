@@ -17,6 +17,10 @@ export class ProductService {
     return this.http.post(`${this.apiUrl}`, product);
   }
 
+  getAllProducts():Observable<Product[]>{
+    return this.http.get<Product[]>(this.apiUrl);
+  }
+
   
 
 }
