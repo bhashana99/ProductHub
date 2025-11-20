@@ -21,6 +21,12 @@ export class ProductService {
     return this.http.get<Product[]>(this.apiUrl);
   }
 
+ updateProduct(id: number, product: Partial<Product>): Observable<Product> {
+   
+    const body = { ...product, id };
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, body);
+  }
+
   
 
 }
