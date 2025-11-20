@@ -75,6 +75,37 @@ namespace ProductHub.Api.Repositories
                 }
                 
             }
+
+        }
+
+        public List<ProductDto> GetAllProducts()
+        {
+            var products = new List<ProductDto>();
+
+            using (SqlConnection conn = new SqlConnection(_connectionString))
+            using (SqlCommand cmd = new SqlCommand("usp_GetProducts", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                conn.Open();
+
+                using (SqlDataReader reader = cmd.ExecuteReader())
+                {
+                    while (reader.Read())
+                    {
+                        products.Add(new ProductDto
+                        {
+                            Id = (int)reader["Id"],
+                            Name = reader["Name"].ToString(),
+                            Price = (decimal)reader["Price"],
+                            Quantity = (int)reader["Quantity"],
+                            CreatedAt = (DateTime)reader["CreatedAt"],
+                            
+                        });
+                    }
+                }
+            }
+
+            return products;
         }
 
 

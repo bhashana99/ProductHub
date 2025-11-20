@@ -44,6 +44,18 @@ namespace ProductHub.Api.Controllers
 
             return Ok(product);
         }
+
+
+        [HttpGet]
+        public IActionResult GetAllProduct()
+        {
+            var products = _productRepo.GetAllProducts();
+
+            if (products == null || products.Count == 0)
+                return NotFound("No products found");
+
+            return Ok(products);
+        }
         
     }
 }

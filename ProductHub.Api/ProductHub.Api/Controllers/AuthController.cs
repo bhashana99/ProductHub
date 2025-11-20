@@ -36,7 +36,7 @@ namespace ProductHub.Api.Controllers
         {
             if(dTO == null)
             {
-                return BadRequest("User Details is Missing");
+                return BadRequest(new { Message = "Username or password is incorrect" });
             }
 
             UserResponseDto response = _authRepo.UserLogin(dTO.Username,dTO.Password);
