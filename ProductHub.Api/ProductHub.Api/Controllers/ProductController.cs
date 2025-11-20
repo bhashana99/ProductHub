@@ -69,5 +69,20 @@ namespace ProductHub.Api.Controllers
         }
 
 
+        [HttpDelete("{id}")]
+        public IActionResult DeleteProduct(int id)
+        {
+            try
+            {
+                _productRepo.DeleteProduct(id);
+                return Ok(new { Message = "Product deleted successfully" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { Message = ex.Message });
+            }
+        }
+
+
     }
 }
