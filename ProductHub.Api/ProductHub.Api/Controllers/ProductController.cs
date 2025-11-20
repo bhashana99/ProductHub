@@ -56,6 +56,18 @@ namespace ProductHub.Api.Controllers
 
             return Ok(products);
         }
-        
+
+        [HttpPut("{id}")]
+        public IActionResult UpdateProduct(int id, [FromBody] ProductDto productDto)
+        {
+            if (productDto == null || productDto.Id != id)
+                return BadRequest("Product data is invalid");
+
+            _productRepo.UpdateProduct(productDto);
+
+            return Ok(productDto); 
+        }
+
+
     }
 }
