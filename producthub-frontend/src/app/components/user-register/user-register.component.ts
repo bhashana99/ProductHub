@@ -56,6 +56,9 @@ export class UserRegisterComponent {
         this.message = "User registered successfully!";
         console.log("response "+ JSON.stringify(res));
         this.registerForm.reset();
+      },
+      error : (err) => {
+        this.error = 'Error register : ' + err.message;
       }
     })
   }

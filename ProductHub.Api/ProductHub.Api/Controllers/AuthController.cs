@@ -43,7 +43,7 @@ namespace ProductHub.Api.Controllers
 
             if (response == null)
             {
-                return BadRequest("Username or password is incorrect");
+                return BadRequest(new { Message = "Username or password is incorrect" });
             }
 
             var token = _authRepo.GenerateJwtToken(response);

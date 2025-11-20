@@ -65,7 +65,7 @@ namespace ProductHub.Api.Repositories
 
         public User? GetUserByUsername(string username)
         {
-            User user = null;
+            
 
             using (SqlConnection conn = new SqlConnection(_connectionString))
             using (SqlCommand cmd = new SqlCommand("usp_GetUserByUsername", conn))
@@ -79,7 +79,7 @@ namespace ProductHub.Api.Repositories
                 {
                     if (reader.Read())
                     {
-                        user = new User
+                        return new User
                         {
                             Id = (int)reader["Id"],
                             Username = (string)reader["Username"],
@@ -90,7 +90,7 @@ namespace ProductHub.Api.Repositories
                 }
             }
 
-            return user;
+            return null;
         }
 
 
