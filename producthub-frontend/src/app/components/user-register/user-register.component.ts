@@ -53,7 +53,7 @@ export class UserRegisterComponent {
 
     this.authService.userRegister(this.registerForm.value).subscribe({
       next: (res)=>{
-         this.message = "User registered successfully!";
+        this.message = "User registered successfully!";
         console.log("response "+ JSON.stringify(res));
         this.registerForm.reset();
       }
